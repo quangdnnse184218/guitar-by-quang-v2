@@ -146,7 +146,8 @@ function refreshRefraction(el) {
   }
 
   // Khúc xạ + làm mờ nhẹ + tăng độ rực của ảnh nền (độ rực là thứ làm kính "lỏng" nhìn sống động).
-  setBackdrop(el, `url(#${entry.id}) blur(7px) saturate(1.9) brightness(1.05)`)
+  // Độ mờ/sáng lấy từ --lg-refract-fx trong style.css để khớp bản sáng/tối.
+  setBackdrop(el, `url(#${entry.id}) var(--lg-refract-fx, blur(7px) saturate(1.8))`)
   el.classList.add('lg-refracting')
 }
 
