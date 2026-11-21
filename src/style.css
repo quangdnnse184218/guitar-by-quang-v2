@@ -4167,10 +4167,10 @@ button.me-stat:active {
    ========================================================================== */
 :root {
   --frost-tint: 22 22 25;
-  --frost-alpha: 0.34;
+  --frost-alpha: 0.16;
   --frost-alpha-strong: 0.74;
-  --frost-fx: blur(12px) saturate(1.8) brightness(0.84);
-  --lg-refract-fx: blur(6px) saturate(1.8) brightness(0.84);
+  --frost-fx: blur(4px) saturate(1.6) brightness(0.72);
+  --lg-refract-fx: blur(2px) saturate(1.6) brightness(0.72);
   --frost-edge: rgb(255 255 255 / 0.1);
   --frost-shine:
     inset 0 1px 0.5px rgb(255 255 255 / 0.28),
@@ -4194,10 +4194,10 @@ button.me-stat:active {
 
 [data-theme='light'] {
   --frost-tint: 255 255 255;
-  --frost-alpha: 0.42;
+  --frost-alpha: 0.22;
   --frost-alpha-strong: 0.82;
-  --frost-fx: blur(12px) saturate(1.8) brightness(1.06);
-  --lg-refract-fx: blur(6px) saturate(1.8) brightness(1.06);
+  --frost-fx: blur(4px) saturate(1.5) brightness(1.4);
+  --lg-refract-fx: blur(2px) saturate(1.5) brightness(1.4);
   --frost-edge: rgb(255 255 255 / 0.6);
   --frost-shine:
     inset 0 1px 0.5px rgb(255 255 255 / 0.95),
@@ -4306,6 +4306,8 @@ button.me-stat:active {
   .bottom-nav {
     border-radius: 30px;
     background-color: rgb(var(--frost-tint) / var(--frost-alpha));
+    -webkit-backdrop-filter: var(--frost-fx);
+    backdrop-filter: var(--frost-fx);
     box-shadow:
       var(--frost-shine),
       0 16px 36px -12px rgb(0 0 0 / 0.6);
@@ -4325,13 +4327,16 @@ button.me-stat:active {
   }
 
   /* Header điện thoại khi đã cuộn: kính trong hơn để nội dung trượt phía sau. */
+  #main-nav {
+    --nav-alpha: 0.4;
+  }
   #main-nav.nav-shrunk {
-    --nav-alpha: 0.55;
+    --nav-alpha: 0.28;
   }
 }
 
 .filter-bar {
-  background-color: rgb(var(--frost-tint) / calc(var(--frost-alpha) + 0.22));
+  background-color: rgb(var(--frost-tint) / calc(var(--frost-alpha) + 0.14));
   -webkit-backdrop-filter: var(--frost-fx);
   backdrop-filter: var(--frost-fx);
   border-bottom-color: var(--frost-edge);
@@ -4359,10 +4364,10 @@ button.me-stat:active {
 
 /* Có khúc xạ: nền trong hơn một chút để thấy rõ ảnh nền bị bẻ ở mép; chữ vẫn đủ tương phản nhờ tint. */
 .lg-refracting {
-  --frost-alpha: 0.26;
+  --frost-alpha: 0.12;
 }
 [data-theme='light'] .lg-refracting {
-  --frost-alpha: 0.34;
+  --frost-alpha: 0.18;
 }
 
 /* Nút nhấn "lún" nhẹ như kính được ấn xuống */
