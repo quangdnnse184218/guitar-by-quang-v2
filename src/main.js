@@ -358,7 +358,7 @@ window.openVideoDemoModal = function openVideoDemoModal(title, mediaSrc, isAudio
     const ytId = extractYoutubeId(mediaSrc)
 
     if (ytId && iframeEl) {
-      iframeEl.src = `https://www.youtube.com/embed/${ytId}?autoplay=1`
+      iframeEl.src = `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1`
       iframeEl.classList.remove('hidden')
       if (videoEl) {
         videoEl.pause?.()
@@ -598,11 +598,11 @@ window.openFreeTabModal = function openFreeTabModal(tabId) {
 
   if (videoUrl.includes('youtube.com/watch?v=')) {
     const videoId = videoUrl.split('watch?v=')[1]?.split('&')[0]
-    embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`
+    embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`
     isYouTube = true
   } else if (videoUrl.includes('youtu.be/')) {
     const videoId = videoUrl.split('youtu.be/')[1]?.split('?')[0]
-    embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1`
+    embedUrl = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1`
     isYouTube = true
   }
 

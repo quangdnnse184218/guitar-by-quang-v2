@@ -194,6 +194,12 @@
             <span id="register-password-match-hint" class="text-xs font-semibold block"></span>
           </div>
 
+          <!-- Đồng ý điều khoản + chính sách (src/register.js chặn gửi nếu chưa tick). -->
+          <label class="flex items-start gap-2.5 min-h-[40px] cursor-pointer select-none text-xs sm:text-sm text-text-muted font-medium leading-relaxed">
+            <input type="checkbox" id="register-consent" class="mt-0.5 w-4 h-4 rounded accent-accent-primary cursor-pointer flex-shrink-0" />
+            <span>Tôi đồng ý với <a href="/dieu-khoan.html" target="_blank" rel="noopener" class="text-accent-primary font-bold underline">Điều khoản</a> và cho phép xử lý dữ liệu cá nhân theo <a href="/chinh-sach-bao-mat.html" target="_blank" rel="noopener" class="text-accent-primary font-bold underline">Chính sách bảo mật</a>. Dưới 16 tuổi cần cha mẹ đồng ý.</span>
+          </label>
+
           <button
             type="submit"
             id="register-submit-btn"

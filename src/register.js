@@ -302,6 +302,13 @@ document.addEventListener('DOMContentLoaded', () => {
       return showAlert('Mật khẩu nhập lại không khớp với mật khẩu đã nhập.')
     }
 
+    // 5. Đồng ý điều khoản + chính sách bảo mật (xin đồng ý trước khi thu thập dữ liệu)
+    const consentInput = document.getElementById('register-consent')
+    if (consentInput && !consentInput.checked) {
+      consentInput.focus()
+      return showAlert('Vui lòng đồng ý với Điều khoản và Chính sách bảo mật để tạo tài khoản.')
+    }
+
     setLoading(true)
 
     try {

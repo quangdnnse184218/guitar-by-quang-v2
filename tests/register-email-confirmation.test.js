@@ -73,11 +73,16 @@ async function loadRegisterModule() {
   await capturedHandler()
 }
 
-async function submitForm({ email = 'khach@gmail.com', password = 'MatKhau123' } = {}) {
+async function submitForm({
+  email = 'khach@gmail.com',
+  password = 'MatKhau123',
+  consent = true,
+} = {}) {
   document.getElementById('register-name').value = 'Khach Test'
   document.getElementById('register-email').value = email
   document.getElementById('register-password').value = password
   document.getElementById('register-confirm-password').value = password
+  if (consent) document.getElementById('register-consent').checked = true
   document.getElementById('register-form').dispatchEvent(new Event('submit', { cancelable: true }))
   await vi.advanceTimersByTimeAsync(0)
 }
@@ -106,6 +111,16 @@ afterEach(() => {
   vi.restoreAllMocks()
   vi.useRealTimers()
   vi.unstubAllGlobals()
+})
+
+describe('register.js — xin đồng ý trước khi tạo tài khoản', () => {
+  it('chưa tick đồng ý Điều khoản + Chính sách: không gọi signUp, báo lỗi', async () => {
+    await loadRegisterModule()
+    await submitForm({ consent: false })
+    expect(mockSupabase.auth.signUp).not.toHaveBeenCalled()
+    expect(isHidden('register-form')).toBe(false)
+    expect(document.body.textContent).toMatch(/đồng ý với Điều khoản và Chính sách bảo mật/)
+  })
 })
 
 describe('register.js — sau khi đăng ký thành công', () => {
