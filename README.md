@@ -40,7 +40,7 @@ tác thủ công nào của quản trị viên.
 - Vite (multi-page application — 13 trang HTML độc lập, không phải SPA)
 - Vanilla JavaScript (ES Modules), không framework
 - Tailwind CSS
-- Three.js (mô hình guitar 3D ở trang chủ), GSAP + ScrollTrigger (animation)
+- GSAP + ScrollTrigger (animation)
 
 **Backend & hạ tầng**
 - Supabase: PostgreSQL, Authentication, Row-Level Security, Storage, Edge Functions (Deno)
@@ -174,7 +174,7 @@ Security với policy theo từng người dùng.
 ```
 ├── *.html                  13 trang độc lập (multi-page, mỗi trang một entry Vite)
 ├── src/
-│   ├── main.js             Trang chủ (hero 3D, bài nổi bật)
+│   ├── main.js             Trang chủ (hero video, bài nổi bật)
 │   ├── kho-tab.js          Kho video tab: tìm kiếm, lọc, yêu thích, thanh toán
 │   ├── user-dashboard.js   Trang cá nhân: tab đã mua, yêu thích, hồ sơ
 │   ├── admin-dashboard.js  Điều phối trang quản trị
@@ -198,10 +198,11 @@ Security với policy theo từng người dùng.
 │   │   └── format.js       Hàm định dạng dùng chung
 │   └── lib/                Tầng truy cập dữ liệu + tiện ích dùng chung
 ├── supabase/
-│   ├── functions/          6 Edge Function (Deno)
+│   ├── functions/          7 Edge Function (Deno)
 │   │   ├── sepay-ipn/          Webhook ngân hàng → cấp quyền tự động, ghi giao dịch có mã đơn
 │   │   ├── verify-hssv-card/   Đọc thẻ HSSV bằng AI: duyệt / chờ admin / từ chối
 │   │   ├── hssv-cleanup/       Tự xoá ảnh thẻ tới hạn (chạy theo lịch)
+│   │   ├── delete-account/     Khách tự xoá tài khoản (database + ảnh + quyền Drive)
 │   │   ├── admin-grant-access/ Cấp quyền thủ công + cấp quyền Drive
 │   │   ├── admin-revoke-access/ Thu hồi quyền + gỡ quyền Drive
 │   │   └── check-email-domain/ Kiểm tra domain email tồn tại khi đăng ký

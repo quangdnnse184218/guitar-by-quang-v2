@@ -104,7 +104,7 @@ const TEMPLATE = `
         <label for="modal-hssv-file-input" class="block font-bold text-text-primary">Ảnh thẻ sinh viên còn hạn</label>
         <input type="file" accept="image/*" id="modal-hssv-file-input"
           class="block w-full text-xs text-text-muted file:mr-3 file:min-h-[40px] file:px-3 file:rounded-lg file:border-0 file:bg-accent-primary/15 file:text-accent-primary file:font-bold file:cursor-pointer cursor-pointer" />
-        <p class="text-text-muted leading-relaxed">Chụp trực tiếp tấm thẻ thật, rõ chữ (không chụp lại màn hình hay bản in). Hệ thống đối chiếu tên trường, họ tên và mã SV trên thẻ với email trường.</p>
+        <p class="text-text-muted leading-relaxed">Chụp trực tiếp tấm thẻ thật, rõ chữ (không chụp lại màn hình hay bản in). Ảnh được <strong class="text-text-primary">AI (Google Gemini) đọc tự động</strong> để đối chiếu tên trường, họ tên và mã SV với email trường; trường hợp chưa chắc chắn sẽ do Quang xem lại. Ảnh tự xoá sau tối đa 30 ngày.</p>
       </div>
 
       <button type="button" id="modal-hssv-verify-btn" disabled class="${BTN} w-full">${VERIFY_LABEL}</button>

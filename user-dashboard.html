@@ -388,6 +388,35 @@
             </div>
 
           </div>
+
+          <!-- Xoá tài khoản (src/lib/delete-account.js): gõ XOA mới bật nút. -->
+          <div id="delete-account-card" class="glass-card rounded-3xl p-6 sm:p-8 border border-glass-border space-y-4">
+            <div class="space-y-1">
+              <h3 class="text-lg font-extrabold text-text-primary flex items-center gap-2">
+                <svg class="w-4 h-4 flex-shrink-0 text-danger" aria-hidden="true" data-ph="trash" viewBox="0 0 256 256" fill="currentColor"><path d="M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z"/></svg>
+                <span>Xoá tài khoản</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-text-muted font-medium leading-relaxed">
+                Xoá vĩnh viễn tài khoản cùng tab đã mua, danh sách yêu thích, đơn hàng, hồ sơ, ảnh đại diện, ảnh thẻ và
+                kết quả xác minh HSSV. Quyền xem file Google Drive của các tab đã mua cũng bị gỡ.
+                <strong class="text-text-primary">Không khôi phục được và không hoàn tiền tab đã mua.</strong>
+                Chứng từ chuyển khoản ngân hàng vẫn được giữ cho việc kế toán
+                (<a href="/chinh-sach-bao-mat.html#quyen" class="text-accent-primary underline font-bold">chi tiết</a>).
+              </p>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-3 sm:items-end">
+              <div class="flex-1 space-y-1.5">
+                <label for="delete-account-confirm" class="block text-xs font-bold text-text-primary">Gõ <span class="font-code">XOA</span> để xác nhận</label>
+                <input id="delete-account-confirm" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10"
+                  class="w-full px-4 py-2.5 rounded-xl bg-glass-bg border border-glass-border text-base sm:text-sm text-text-primary focus:outline-none focus:border-danger" />
+              </div>
+              <button type="button" id="delete-account-btn" disabled
+                class="min-h-[44px] px-5 rounded-full border border-danger text-danger font-extrabold text-xs sm:text-sm transition-colors hover:bg-danger hover:text-white disabled:opacity-40 disabled:cursor-not-allowed disabled:hover:bg-transparent disabled:hover:text-danger cursor-pointer">
+                Xoá vĩnh viễn tài khoản
+              </button>
+            </div>
+            <p id="delete-account-msg" class="hidden text-xs sm:text-sm font-semibold text-text-primary" role="status" aria-live="polite"></p>
+          </div>
         </section>
 
       </div>
@@ -522,6 +551,10 @@
               <svg class="w-3.5 h-3.5 mt-0.5 text-accent-primary flex-shrink-0" aria-hidden="true" data-ph="lightning" viewBox="0 0 256 256" fill="currentColor"><path d="M213.85,125.46l-112,120a8,8,0,0,1-13.69-7l14.66-73.33L45.19,143.49a8,8,0,0,1-3-13l112-120a8,8,0,0,1,13.69,7L153.18,90.9l57.63,21.61a8,8,0,0,1,3,12.95Z"/></svg>
               <span>Chuyển đúng số tiền và nội dung, tab tự mở sau khoảng 1 phút.
                 <a href="https://zalo.me/0326768885" target="_blank" rel="noopener noreferrer" class="relative font-bold text-accent-primary hover:underline whitespace-nowrap before:absolute before:-inset-y-3 before:inset-x-0 before:content-['']">Chưa nhận được? Nhắn Zalo</a></span>
+            </p>
+            <p class="text-[11px] sm:text-xs text-text-muted leading-relaxed">
+              Chuyển khoản là bạn đồng ý với <a href="/dieu-khoan.html" target="_blank" rel="noopener" class="font-bold text-accent-primary underline">Điều khoản mua tab</a>.
+              Tab là sản phẩm số nên <a href="/dieu-khoan.html#hoan-tien" target="_blank" rel="noopener" class="font-bold text-accent-primary underline">không hoàn tiền</a> sau khi đã mở, trừ khi lỗi thuộc về trang.
             </p>
           </div>
         </div>
